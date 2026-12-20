@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فيلو كافيه | VÉLO CAFE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0c0b;
+      --bg-card: #191513;
+      --bg-elevated: #231d1a;
+      --accent: #d4a373;
+      --accent-hover: #e2b58b;
+      --text-main: #f8f5f2;
+      --text-muted: #a89f97;
+      --border: #2e2622;
+      --success: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[lang="en"] * {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 110px;
+    }
+
+    /* الترويسة */
+    header {
+      background: linear-gradient(rgba(14, 12, 11, 0.72), rgba(14, 12, 11, 0.96)),
+                  url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      text-align: center;
+      padding: 28px 20px 45px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(14, 12, 11, 0.55);
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent);
+      color: #14100d;
+    }
+
+    header h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    /* شريط البحث */
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 22px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: rgba(25, 21, 19, 0.94);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+    }
+
+    /* شريط الأقسام */
+    .categories-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 12, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 9px 18px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--accent);
+      color: #14100d;
+      border-color: var(--accent);
+    }
+
+    /* شبكة القائمة */
+    main {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 185px;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-elevated);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: rgba(14, 12, 11, 0.85);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid rgba(212, 163, 115, 0.35);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .card-body p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .size-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(212, 163, 115, 0.12);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .add-btn {
+      background: var(--accent);
+      color: #14100d;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* التذييل */
+    footer {
+      max-width: 1200px;
+      margin: 50px auto 0;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    /* زر السلة العائم */
+    .cart-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #14100d;
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 90;
+      transition: 0.2s;
+    }
+
+    .cart-fab:hover {
+      background: var(--accent-hover);
+      transform: translateX(-50%) scale(1.03);
+    }
+
+    .cart-count {
+      background: #14100d;
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    /* نافذة السلة */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 490px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      padding: 14px 20px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.83rem;
+      color: var(--accent);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-meta {
+      padding: 10px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-meta input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .cart-summary {
+      padding: 14px 20px 18px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .summary-row.total {
+      color: var(--text-main);
+      font-size: 1.12rem;
+      font-weight: 800;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: var(--success);
+      color: #0b1e12;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      opacity: 0.92;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 30px 0;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="brand-badge" id="badgeText">التجمع الخامس • شارع التسعين الشمالي</div>
+      <button class="lang-btn" id="langToggle">English</button>
+    </div>
+    <h1 id="brandTitle">فيلو كافيه</h1>
+    <p id="brandSubtitle">تجربة قهوة مختصة، مشروبات مبتكرة، ومأكولات عالمية طازجة بأجواء عصرية</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن مشروب أو طبق أو حلوى..." />
+    </div>
+  </header>
+
+  <div class="categories-wrap">
+    <div class="categories" id="categoryTabs"></div>
+  </div>
+
+  <main>
+    <div class="section-title">
+      <span id="sectionLabel"></span>
+      <span id="itemsCount" style="font-size: 0.9rem; color: var(--text-muted);"></span>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <footer id="footerContent"></footer>
+
+  <button class="cart-fab" id="openCartBtn">
+    <span id="cartFabLabel">سلة الطلبات</span>
+    <span class="cart-count" id="cartCount">0</span>
+    <span id="cartTotalPreview">0 ج.م</span>
+  </button>
+
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">طلبك الحالي</h2>
+        <button class="close-btn" id="closeCartBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="order-meta" id="orderMeta">
+        <input type="text" id="tableInput" placeholder="رقم الطاولة (اختياري)" />
+        <input type="text" id="notesInput" placeholder="ملاحظات على الطلب (مثل: بدون سكر، قليل الثلج)" />
+      </div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = "ar";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let selectedSizes = {};
+    let cart = JSON.parse(localStorage.getItem("velo_cart_v2") || "{}");
+
+    const uiText = {
+      ar: {
+        badge: "التجمع الخامس • شارع التسعين الشمالي",
+        brand: "فيلو كافيه",
+        subtitle: "تجربة قهوة مختصة، مشروبات مبتكرة، ومأكولات عالمية طازجة بأجواء عصرية",
+        langBtn: "English",
+        searchPlaceholder: "ابحث عن مشروب أو طبق أو حلوى...",
+        cartFab: "سلة الطلبات",
+        modalTitle: "طلبك الحالي",
+        tablePlaceholder: "رقم الطاولة (اختياري)",
+        notesPlaceholder: "ملاحظات على الطلب (مثل: بدون سكر، قليل الثلج)",
+        currency: "ج.م",
+        addBtn: "+ إضافة",
+        sizeM: "وسط",
+        sizeL: "كبير",
+        subtotal: "المجموع الفرعي",
+        service: "رسوم الخدمة (12%)",
+        vat: "ضريبة القيمة المضافة (14%)",
+        total: "الإجمالي النهائي",
+        whatsapp: "إرسال الطلب عبر واتساب",
+        emptyCart: "سلة الطلبات فارغة حالياً، اختر مشروبك أو وجبتك المفضلة.",
+        noResults: "لا توجد أصناف مطابقة لبحثك.",
+        itemsSingle: "صنف",
+        itemsPlural: "أصناف",
+        footer: `
+          <div><h4>العنوان</h4><p>شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة</p></div>
+          <div><h4>مواعيد العمل</h4><p>يومياً من الساعة 8:00 صباحاً حتى 2:00 بعد منتصف الليل</p></div>
+          <div><h4>التواصل والطلبات</h4><p>هاتف وواتساب: 01000000000</p></div>
+        `
+      },
+      en: {
+        badge: "Fifth Settlement • North 90th Street",
+        brand: "VÉLO CAFE",
+        subtitle: "Specialty coffee, crafted beverages, and fresh international dining in a modern atmosphere",
+        langBtn: "العربية",
+        searchPlaceholder: "Search for a drink, dish, or dessert...",
+        cartFab: "Order Cart",
+        modalTitle: "Your Current Order",
+        tablePlaceholder: "Table Number (Optional)",
+        notesPlaceholder: "Order notes (e.g., no sugar, less ice)",
+        currency: "EGP",
+        addBtn: "+ Add",
+        sizeM: "Medium",
+        sizeL: "Large",
+        subtotal: "Subtotal",
+        service: "Service Charge (12%)",
+        vat: "VAT (14%)",
+        total: "Grand Total",
+        whatsapp: "Send Order via WhatsApp",
+        emptyCart: "Your cart is currently empty. Pick your favorite drink or dish.",
+        noResults: "No items match your search.",
+        itemsSingle: "item",
+        itemsPlural: "items",
+        footer: `
+          <div><h4>Address</h4><p>North 90th Street, Fifth Settlement, New Cairo</p></div>
+          <div><h4>Opening Hours</h4><p>Daily from 8:00 AM to 2:00 AM</p></div>
+          <div><h4>Contact & Orders</h4><p>Phone & WhatsApp: 01000000000</p></div>
+        `
+      }
+    };
+
+    const categories = [
+      { id: "all", ar: "الكل", en: "All" },
+      { id: "hot", ar: "القهوة الساخنة", en: "Hot Coffee" },
+      { id: "oriental", ar: "القهوة الشرقية", en: "Oriental Coffee" },
+      { id: "cold", ar: "المشروبات الباردة", en: "Cold Drinks" },
+      { id: "tea", ar: "الشاي والماتشا", en: "Tea & Matcha" },
+      { id: "fresh", ar: "العصائر والسموزي", en: "Fresh Juices & Smoothies" },
+      { id: "breakfast", ar: "الإفطار والمخبوزات", en: "Breakfast & Bakery" },
+      { id: "food", ar: "المأكولات والسلطات", en: "Mains & Salads" },
+      { id: "dessert", ar: "الحلويات", en: "Desserts" },
+      { id: "addons", ar: "الإضافات", en: "Add-ons" }
+    ];
+
+    const menuItems = [
+      // القهوة الساخنة
+      { id: 1, cat: "hot", priceM: 75, priceL: 95, sizes: true, tagAr: "الأكثر طلباً", tagEn: "Best Seller", arName: "إسبريسو", enName: "Espresso", arDesc: "جرعة مركزة من حبوب الأرابيكا المحمصة طازجاً.", enDesc: "Rich shot of freshly roasted Arabica beans.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, cat: "hot", priceM: 110, priceL: 130, sizes: true, arName: "فلات وايت", enName: "Flat White", arDesc: "إسبريسو مزدوج مع حليب مبخر ناعم بقوام مخملي.", enDesc: "Double espresso with velvety steamed micro-foam.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, cat: "hot", priceM: 105, priceL: 125, sizes: true, arName: "كابتشينو", enName: "Cappuccino", arDesc: "مزيج متوازن من الإسبريسو والحليب ورغوة غنية.", enDesc: "Balanced blend of espresso, steamed milk, and rich foam.", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, cat: "hot", priceM: 125, priceL: 145, sizes: true, tagAr: "مميز", tagEn: "Signature", arName: "لاتيه إسباني ساخن", enName: "Hot Spanish Latte", arDesc: "إسبريسو مع حليب مكثف محلى وحليب مبخر كريمي.", enDesc: "Espresso with sweetened condensed milk and creamy steamed milk.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, cat: "hot", priceM: 120, priceL: 140, sizes: true, arName: "كافيه موكا", enName: "Cafe Mocha", arDesc: "إسبريسو مع شوكولاتة داكنة فاخرة وحليب مبخر.", enDesc: "Espresso blended with rich dark chocolate and steamed milk.", img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, cat: "hot", priceM: 115, priceL: 135, sizes: true, arName: "شوكولاتة ساخنة", enName: "Hot Chocolate", arDesc: "شوكولاتة بلجيكية دافئة مع كريمة خفيفة.", enDesc: "Rich Belgian hot chocolate topped with light cream.", img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
+
+      // القهوة الشرقية
+      { id: 7, cat: "oriental", priceM: 60, priceL: 80, sizes: true, arName: "قهوة تركية", enName: "Turkish Coffee", arDesc: "بن تركي فاخر محمص على الطريقة التقليدية.", enDesc: "Authentic finely ground Turkish coffee brewed traditionally.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" },
+      { id: 8, cat: "oriental", priceM: 85, priceL: 105, sizes: true, arName: "قهوة فرنسية بالبندق", enName: "French Hazelnut Coffee", arDesc: "قهوة كريمية بالحليب ونكهة البندق الغنية.", enDesc: "Creamy coffee with milk and roasted hazelnut flavor.", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" },
+
+      // المشروبات الباردة
+      { id: 9, cat: "cold", priceM: 135, priceL: 155, sizes: true, tagAr: "الأكثر طلباً", tagEn: "Best Seller", arName: "لاتيه إسباني مثلج", enName: "Iced Spanish Latte", arDesc: "إسبريسو طازج مع ثلج وحليب بارد وحليب مكثف محلى.", enDesc: "Fresh espresso over ice with cold milk and condensed milk.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" },
+      { id: 10, cat: "cold", priceM: 140, priceL: 160, sizes: true, arName: "كراميل ماكياتو مثلج", enName: "Iced Caramel Macchiato", arDesc: "طبقات من الحليب البارد والإسبريسو مع صلصة الكراميل.", enDesc: "Layered cold milk and espresso finished with caramel drizzle.", img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" },
+      { id: 11, cat: "cold", priceM: 130, priceL: 150, sizes: true, tagAr: "مختصة", tagEn: "Specialty", arName: "قهوة مقطرة باردة", enName: "Cold Brew", arDesc: "قهوة منقوعة على البارد لمدة 18 ساعة لنكهة ناعمة.", enDesc: "Steeped cold for 18 hours for a smooth, low-acid finish.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: 12, cat: "cold", priceM: 150, priceL: 170, sizes: true, arName: "ميلك شيك لوتس", enName: "Lotus Milkshake", arDesc: "مثلجات الفانيليا ممزوجة ببسكويت وصلصة اللوتس.", enDesc: "Vanilla ice cream blended with Lotus biscuit and spread.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" },
+      { id: 13, cat: "cold", priceM: 115, priceL: 135, sizes: true, tagAr: "منعش", tagEn: "Refreshing", arName: "موهيتو فاكهة العاطفة", enName: "Passion Fruit Mojito", arDesc: "فاكهة العاطفة مع النعناع والليمون والمياه الغازية.", enDesc: "Fresh passion fruit, mint leaves, lime, and sparkling soda.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
+
+      // الشاي والماتشا
+      { id: 14, cat: "tea", priceM: 155, priceL: 175, sizes: true, tagAr: "مطلوب بكثرة", tagEn: "Trending", arName: "ماتشا لاتيه مثلج", enName: "Iced Matcha Latte", arDesc: "ماتشا ياباني أصلي مخفوق مع الحليب البارد والثلج.", enDesc: "Authentic Japanese matcha whisked with cold milk and ice.", img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80" },
+      { id: 15, cat: "tea", priceM: 65, priceL: 80, sizes: true, arName: "شاي إنجليزي تقليدي", enName: "English Breakfast Tea", arDesc: "شاي أسود فاخر يُقدم مع النعناع أو الليمون.", enDesc: "Classic black tea served with fresh mint or lemon.", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" },
+      { id: 16, cat: "tea", priceM: 70, priceL: 85, sizes: true, arName: "شاي أخضر بالنعناع", enName: "Green Tea with Mint", arDesc: "أوراق شاي أخضر طبيعية مع النعناع الطازج.", enDesc: "Natural green tea leaves infused with fresh mint.", img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80" },
+
+      // العصائر والسموزي
+      { id: 17, cat: "fresh", priceM: 95, priceL: 115, sizes: true, arName: "عصير مانجو طبيعي", enName: "Fresh Mango Juice", arDesc: "عصير مانجو طبيعي 100% بدون إضافات صناعية.", enDesc: "100% natural mango juice with no artificial additives.", img: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" },
+      { id: 18, cat: "fresh", priceM: 120, priceL: 140, sizes: true, arName: "سموزي توت مشكل", enName: "Mixed Berry Smoothie", arDesc: "توت أزرق وفراولة مثلجة مع زبادي طبيعي وعسل.", enDesc: "Frozen blueberries and strawberries blended with yogurt and honey.", img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80" },
+      { id: 19, cat: "fresh", priceM: 35, priceL: 55, sizes: true, arName: "مياه معدنية أو غازية", enName: "Mineral / Sparkling Water", arDesc: "زجاجة مياه مبردة حسب الاختيار.", enDesc: "Chilled bottled still or sparkling water.", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80" },
+
+      // الإفطار والمخبوزات
+      { id: 20, cat: "breakfast", priceM: 85, sizes: false, tagAr: "إفطار", tagEn: "Breakfast", arName: "كرواسون بالزبدة الفرنسية", enName: "French Butter Croissant", arDesc: "مخبوز طازج يومياً باستخدام الزبدة الفرنسية الفاخرة.", enDesc: "Baked fresh daily with rich French butter.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: 21, cat: "breakfast", priceM: 195, sizes: false, arName: "طبق الإفطار الشرقي الكامل", enName: "Full Oriental Breakfast", arDesc: "فول، جبن أبيض بالطماطم، بيض، فلافل، وخبز طازج.", enDesc: "Fava beans, white cheese with tomatoes, eggs, falafel, and fresh bread.", img: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=600&q=80" },
+
+      // المأكولات والسلطات
+      { id: 22, cat: "food", priceM: 210, sizes: false, tagAr: "مقترح", tagEn: "Chef Pick", arName: "كلوب شطيرة فيلو", enName: "VÉLO Club Sandwich", arDesc: "دجاج مشوي وديك رومي مدخن وجبن شيدر مع بطاطس مقلية.", enDesc: "Grilled chicken, smoked turkey, cheddar cheese, served with fries.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" },
+      { id: 23, cat: "food", priceM: 185, sizes: false, arName: "شطيرة حلوم مشوي", enName: "Grilled Halloumi Sandwich", arDesc: "جبن حلوم مشوي مع صلصة البيستو والطماطم المجففة.", enDesc: "Grilled halloumi with pesto sauce and sun-dried tomatoes.", img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80" },
+      { id: 24, cat: "food", priceM: 255, sizes: false, tagAr: "الأكثر طلباً", tagEn: "Best Seller", arName: "معكرونة ألفريدو بالدجاج", enName: "Chicken Alfredo Pasta", arDesc: "فيتوتشيني بصلصة الكريمة والفطر وصدور الدجاج المشوية.", enDesc: "Fettuccine in creamy mushroom sauce with grilled chicken.", img: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80" },
+      { id: 25, cat: "food", priceM: 240, sizes: false, arName: "بيتزا مارجريتا إيطالية", enName: "Margherita Pizza", arDesc: "عجينة مخمرة 48 ساعة مع صلصة الطماطم والموتزاريلا الطازجة.", enDesc: "48-hour fermented dough with Italian tomato sauce and fresh mozzarella.", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
+      { id: 26, cat: "food", priceM: 195, sizes: false, arName: "سلطة سيزر بالدجاج", enName: "Chicken Caesar Salad", arDesc: "خس طازج مع دجاج مشوي وجبن بارميزان وصلصة سيزر.", enDesc: "Crisp romaine lettuce, grilled chicken, parmesan, and Caesar dressing.", img: "https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=600&q=80" },
+
+      // الحلويات
+      { id: 27, cat: "dessert", priceM: 180, sizes: false, tagAr: "الأكثر طلباً", tagEn: "Best Seller", arName: "كعكة الجبن سان سيباستيان", enName: "San Sebastian Cheesecake", arDesc: "كعكة جبن إسبانية كريمية تُقدم مع الشوكولاتة البلجيكية.", enDesc: "Creamy Spanish burnt cheesecake served with Belgian chocolate.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80" },
+      { id: 28, cat: "dessert", priceM: 165, sizes: false, arName: "كعكة الشوكولاتة الذائبة", enName: "Molten Chocolate Cake", arDesc: "كعكة شوكولاتة دافئة مع مثلجات الفانيليا.", enDesc: "Warm chocolate lava cake served with vanilla ice cream.", img: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80" },
+      { id: 29, cat: "dessert", priceM: 170, sizes: false, arName: "تيراميسو كلاسيكي", enName: "Classic Tiramisu", arDesc: "بسكويت منقوع بالإسبريسو مع كريمة الماسكاربوني.", enDesc: "Espresso-soaked ladyfingers layered with mascarpone cream.", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
+      { id: 30, cat: "dessert", priceM: 155, sizes: false, arName: "وافل بالشوكولاتة والفراولة", enName: "Chocolate Strawberry Waffle", arDesc: "وافل بلجيكي مقرمش مغطى بالشوكولاتة وقطع الفراولة.", enDesc: "Crispy Belgian waffle topped with chocolate and fresh strawberries.", img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=600&q=80" },
+
+      // الإضافات
+      { id: 31, cat: "addons", priceM: 35, sizes: false, arName: "جرعة إسبريسو إضافية", enName: "Extra Espresso Shot", arDesc: "زيادة تركيز القهوة في أي مشروب.", enDesc: "Boost the intensity of any coffee beverage.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: 32, cat: "addons", priceM: 40, sizes: false, arName: "بديل الحليب (لوز أو شوفان)", enName: "Almond or Oat Milk", arDesc: "استبدال الحليب العادي بحليب نباتي.", enDesc: "Substitute regular milk with plant-based almond or oat milk.", img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80" },
+      { id: 33, cat: "addons", priceM: 25, sizes: false, arName: "نكهة إضافية (فانيليا / كراميل)", enName: "Flavor Syrup (Vanilla / Caramel)", arDesc: "إضافة نكهة مميزة للمشروب.", enDesc: "Add a rich syrup pump to your drink.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    function saveCart() {
+      localStorage.setItem("velo_cart_v2", JSON.stringify(cart));
+    }
+
+    function applyLanguage() {
+      const t = uiText[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("brandTitle").textContent = t.brand;
+      document.getElementById("brandSubtitle").textContent = t.subtitle;
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("cartFabLabel").textContent = t.cartFab;
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("tableInput").placeholder = t.tablePlaceholder;
+      document.getElementById("notesInput").placeholder = t.notesPlaceholder;
+      document.getElementById("footerContent").innerHTML = t.footer;
+
+      renderCategories();
+      renderMenu();
+      updateCartUI();
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = categories.map(c => `
+        <button class="cat-btn ${activeCategory === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')">
+          ${currentLang === "ar" ? c.ar : c.en}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderCategories();
+      renderMenu();
+    }
+
+    function selectSize(itemId, size) {
+      selectedSizes[itemId] = size;
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const t = uiText[currentLang];
+      const q = searchQuery.toLowerCase();
+      const filtered = menuItems.filter(item => {
+        const matchCat = activeCategory === "all" || item.cat === activeCategory;
+        const matchSearch =
+          item.arName.toLowerCase().includes(q) ||
+          item.enName.toLowerCase().includes(q) ||
+          item.arDesc.toLowerCase().includes(q) ||
+          item.enDesc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const catObj = categories.find(c => c.id === activeCategory);
+      document.getElementById("sectionLabel").textContent = currentLang === "ar" ? catObj.ar : catObj.en;
+      document.getElementById("itemsCount").textContent = `${filtered.length} ${filtered.length === 1 ? t.itemsSingle : t.itemsPlural}`;
+
+      const grid = document.getElementById("menuGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 40px 0;">${t.noResults}</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const size = selectedSizes[item.id] || "M";
+        const price = item.sizes && size === "L" ? item.priceL : item.priceM;
+        const name = currentLang === "ar" ? item.arName : item.enName;
+        const desc = currentLang === "ar" ? item.arDesc : item.enDesc;
+        const tag = currentLang === "ar" ? item.tagAr : item.tagEn;
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${name}" loading="lazy" />
+              ${tag ? `<span class="card-tag">${tag}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <h3>${name}</h3>
+              <p>${desc}</p>
+              ${item.sizes ? `
+                <div class="size-selector">
+                  <button class="size-btn ${size === "M" ? "active" : ""}" onclick="selectSize(${item.id}, 'M')">${t.sizeM}</button>
+                  <button class="size-btn ${size === "L" ? "active" : ""}" onclick="selectSize(${item.id}, 'L')">${t.sizeL}</button>
+                </div>
+              ` : ""}
+              <div class="card-footer">
+                <span class="price">${price} ${t.currency}</span>
+                <button class="add-btn" onclick="addToCart(${item.id})">${t.addBtn}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      const size = item.sizes ? (selectedSizes[id] || "M") : "M";
+      const key = `${id}_${size}`;
+      cart[key] = (cart[key] || 0) + 1;
+      saveCart();
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key] += delta;
+      if (cart[key] <= 0) delete cart[key];
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const t = uiText[currentLang];
+      let totalQty = 0;
+      let subtotal = 0;
+      const entries = Object.entries(cart);
+
+      entries.forEach(([key, qty]) => {
+        const [id, size] = key.split("_");
+        const item = menuItems.find(m => m.id == id);
+        if (item) {
+          const price = item.sizes && size === "L" ? item.priceL : item.priceM;
+          totalQty += qty;
+          subtotal += price * qty;
+        }
+      });
+
+      const service = Math.round(subtotal * 0.12);
+      const vat = Math.round((subtotal + service) * 0.14);
+      const grandTotal = subtotal + service + vat;
+
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotalPreview").textContent = `${subtotal} ${t.currency}`;
+
+      const container = document.getElementById("cartItemsContainer");
+      const summary = document.getElementById("cartSummary");
+      const orderMeta = document.getElementById("orderMeta");
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="empty-msg">${t.emptyCart}</div>`;
+        summary.innerHTML = "";
+        orderMeta.style.display = "none";
+        return;
+      }
+
+      orderMeta.style.display = "flex";
+      container.innerHTML = entries.map(([key, qty]) => {
+        const [id, size] = key.split("_");
+        const item = menuItems.find(m => m.id == id);
+        const price = item.sizes && size === "L" ? item.priceL : item.priceM;
+        const sizeLabel = item.sizes ? ` (${size === "L" ? t.sizeL : t.sizeM})` : "";
+        const name = currentLang === "ar" ? item.arName : item.enName;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${name}${sizeLabel}</h4>
+              <span>${price * qty} ${t.currency}</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${key}', -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty('${key}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      summary.innerHTML = `
+        <div class="summary-row"><span>${t.subtotal}</span><span>${subtotal} ${t.currency}</span></div>
+        <div class="summary-row"><span>${t.service}</span><span>${service} ${t.currency}</span></div>
+        <div class="summary-row"><span>${t.vat}</span><span>${vat} ${t.currency}</span></div>
+        <div class="summary-row total"><span>${t.total}</span><span>${grandTotal} ${t.currency}</span></div>
+        <button class="whatsapp-btn" onclick="sendWhatsApp(${subtotal}, ${service}, ${vat}, ${grandTotal})">${t.whatsapp}</button>
+      `;
+    }
+
+    function sendWhatsApp(subtotal, service, vat, grandTotal) {
+      const phone = "201000000000"; // استبدل الرقم برقم الكافيه
+      const table = document.getElementById("tableInput").value.trim();
+      const notes = document.getElementById("notesInput").value.trim();
+      let lines = ["*طلب جديد - VÉLO CAFE*"];
+      if (table) lines.push(`رقم الطاولة: ${table}`);
+      lines.push("----------------");
+
+      Object.entries(cart).forEach(([key, qty]) => {
+        const [id, size] = key.split("_");
+        const item = menuItems.find(m => m.id == id);
+        const price = item.sizes && size === "L" ? item.priceL : item.priceM;
+        const sizeLabel = item.sizes ? ` (${size === "L" ? "كبير" : "وسط"})` : "";
+        lines.push(`• ${qty}x ${item.arName}${sizeLabel} - ${price * qty} ج.م`);
+      });
+
+      lines.push("----------------");
+      lines.push(`المجموع الفرعي: ${subtotal} ج.م`);
+      lines.push(`الخدمة (12%): ${service} ج.م`);
+      lines.push(`الضريبة (14%): ${vat} ج.م`);
+      lines.push(`*الإجمالي: ${grandTotal} ج.م*`);
+      if (notes) lines.push(`ملاحظات: ${notes}`);
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLanguage();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderMenu();
+    });
+
+    const cartModal = document.getElementById("cartModal");
+    document.getElementById("openCartBtn").addEventListener("click", () => cartModal.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartModal.classList.remove("open"));
+    cartModal.addEventListener("click", e => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
